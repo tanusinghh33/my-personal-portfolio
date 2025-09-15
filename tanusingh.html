@@ -1,0 +1,285 @@
+<!--
+Personal Portfolio (single-file)
+Built with: HTML, CSS, JavaScript
+Instructions: Save this content as `index.html` and open in a browser.
+Replace placeholder text, project links, and images with your own content.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tanu Singh — Personal Portfolio</title>
+  <meta name="description" content="Tanu Singh — Web Developer / Student | Portfolio">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f172a; /* dark page bg */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071029 0%, #081229 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:24px;
+    }
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7dd3fc);display:flex;align-items:center;justify-content:center;color:#05203a;font-weight:700}
+    h1{margin:0;font-size:1.1rem}
+    .nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.7)}
+    .intro h2{font-size:2rem;margin:0 0 8px}
+    .intro p{color:var(--muted);margin:0 0 14px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);padding:10px 14px;border-radius:10px;color:#012233;text-decoration:none;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    .profile{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .avatar{width:160px;height:160px;border-radius:18px;background:linear-gradient(135deg,#0ea5e9,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:#05203a}
+    .socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .socials a{color:var(--muted);text-decoration:none;font-weight:600}
+
+    /* Projects */
+    .section{margin:26px 0}
+    .section h3{margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .project{padding:14px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .project h4{margin:0 0 6px}
+    .project p{margin:0 0 10px;color:var(--muted);font-size:0.95rem}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02)}
+    .proj-actions{display:flex;gap:8px;margin-top:8px}
+    .small{padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);text-decoration:none;font-weight:600}
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:600}
+
+    /* Contact */
+    form{display:grid;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit}
+    textarea{min-height:110px}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .profile{flex-direction:row;justify-content:space-between;width:100%}
+      .avatar{width:96px;height:96px;font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TS</div>
+        <div>
+          <h1>Tanu Singh</h1>
+          <div class="muted">B.Tech CSE • Web Developer • Internship seeker</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="small" title="Toggle theme">Toggle</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro">
+          <h2>Hey — I'm Tanu. I build web apps with Java, Spring Boot & JavaScript.</h2>
+          <p>I’m a B.Tech Computer Science student from Aligarh. I make full-stack projects, enjoy building small tools and sharing learnings. Looking for internships in web development.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Hire me</a>
+          </div>
+
+          <div style="margin-top:18px">
+            <strong>Recent project:</strong>
+            <div class="muted">Kanban Board • Spring Boot backend + React front-end • MySQL</div>
+          </div>
+        </div>
+
+        <aside class="card profile">
+          <div class="avatar">TS</div>
+          <div style="text-align:center">
+            <div style="font-weight:700">Tanu Singh</div>
+            <div class="muted" style="font-size:0.95rem">Aligarh, Uttar Pradesh</div>
+          </div>
+
+          <div class="socials">
+            <a href="https://github.com/tanusinghh33" title="GitHub" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/tanu-singh-886009339?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BZKwUzkz8SfqBpzG56el5EQ%3D%3D" title="LinkedIn" target="_blank">LinkedIn</a>
+            <a href="tel:+919368479066" title="Phone">📞 9368479066</a>
+            <a href="#contact" title="Resume">Resume</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="section">
+        <h3>Selected projects</h3>
+        <div class="grid">
+          <article class="project">
+            <h4>Kanban Board</h4>
+            <p>A collaborative kanban board built with Spring Boot (REST API), React, and MySQL. Real-time updates and drag-drop UI.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">MySQL</span></div>
+            <div class="proj-actions">
+              <a class="small" href="#" onclick="openDemo('Kanban Board','This is a demo description for Kanban Board. Replace with real demo.')">Demo</a>
+              <a class="small" href="#">Source</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h4>Portfolio Website</h4>
+            <p>This portfolio (single-file HTML) — responsive, accessible and easy to customize.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <div class="proj-actions">
+              <a class="small" href="#" onclick="openDemo('Portfolio','This portfolio is built using plain HTML, CSS and JS. Edit to add your projects.')">Demo</a>
+              <a class="small" href="#">Source</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h4>Calculator App</h4>
+            <p>Simple calculator built with vanilla JavaScript. Includes keyboard support and unit tests.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span></div>
+            <div class="proj-actions">
+              <a class="small" href="#" onclick="openDemo('Calculator','A keyboard-enabled calculator made with JS — perfect for embedding in interviews.')">Demo</a>
+              <a class="small" href="#">Source</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <h3>Skills</h3>
+        <div class="skills">
+          <div class="skill">Java</div>
+          <div class="skill">Spring Boot</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">HTML & CSS</div>
+          <div class="skill">MySQL</div>
+          <div class="skill">Git</div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h3>Contact</h3>
+        <div class="card">
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <label class="muted">Name</label>
+            <input id="name" required placeholder="Your name">
+
+            <label class="muted">Email</label>
+            <input id="email" type="email" required placeholder="you@example.com">
+
+            <label class="muted">Message</label>
+            <textarea id="message" placeholder="Short message or internship query..." required></textarea>
+
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <button class="btn" type="submit">Send</button>
+              <a class="btn ghost" href="mailto:tanusinghh33@gmail.com">Email me</a>
+              <a class="btn ghost" href="tel:+919368479066">Call me</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built with ❤️ • <span id="year"></span> • Based in Aligarh
+    </footer>
+  </div>
+
+  <!-- Modal (simple) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;">
+    <div style="max-width:820px;width:100%;background:linear-gradient(180deg,rgba(2,6,23,0.95),rgba(2,6,23,0.98));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.8);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong id="modalTitle">Demo</strong>
+        <button onclick="closeModal()" class="small">Close</button>
+      </div>
+      <div id="modalBody" class="muted">Demo content goes here. Replace or attach a live iframe embed.</div>
+    </div>
+  </div>
+
+  <script>
+    // small utilities & handlers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openDemo(title, body){
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    // theme toggle - simple inversion
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', ()=>{
+      if(document.documentElement.style.getPropertyValue('--bg') === ''){
+        // fallback: toggle a lightish theme by changing CSS variables
+        document.documentElement.style.setProperty('--bg','#f6f9ff');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#334155');
+        document.documentElement.style.setProperty('--accent','#2563eb');
+        document.body.style.color = '#07203a';
+        document.body.style.background = 'linear-gradient(180deg,#f8fafc 0%, #eef2ff 60%)';
+      } else {
+        // reload to default dark (simple)
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--accent');
+        document.body.style.color = '';
+        document.body.style.background = '';
+      }
+    });
+
+    // contact form (simple, no backend) — open mailto as fallback
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message) return alert('Please fill all fields');
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+      window.location.href = `mailto:tanusinghh33@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // keyboard: close modal on Escape
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
